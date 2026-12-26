@@ -1,0 +1,12 @@
+
+{
+  "name": "Digital Machine",
+  "short_name": "Digital AI",
+  "description": "Your personal AI research and opportunity assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "orientation": "portrait",
+  "icons": []
+}
