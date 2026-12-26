@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Digital Machine | Personal AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #090d18;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+      padding-bottom: 100px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0 30px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .status {
+      color: #4ade80;
+      font-size: 11px;
+      background: #123323;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #142d50, #111827);
+      border: 1px solid #243b5a;
+      border-radius: 20px;
+      padding: 23px;
+      margin-bottom: 25px;
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #a5b4c9;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #131c2d;
+      border: 1px solid #253248;
+      border-radius: 16px;
+      padding: 18px 14px;
+      min-height: 125px;
+    }
+
+    .card .icon {
+      font-size: 25px;
+      margin-bottom: 13px;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    .assistant {
+      background: #131c2d;
+      border: 1px solid #253248;
+      border-radius: 18px;
+      padding: 17px;
+    }
+
+    .assistant h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 95px;
+      background: #090f1d;
+      border: 1px solid #34445e;
+      border-radius: 12px;
+      padding: 13px;
+      color: white;
+      font: inherit;
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #0284c7;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    #response {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 12px;
+      background: #0d2432;
+      color: #bae6fd;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      background: #101827;
+      border-top: 1px solid #253248;
+      padding: 15px 5px calc(15px + env(safe-area-inset-bottom));
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    nav a:focus,
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #64748b;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">DIGITAL<span>MACHINE</span></div>
+    <div class="status">● SYSTEM READY</div>
+  </header>
+
+  <section class="welcome">
+    <p>YOUR PERSONAL AI COMMAND CENTER</p>
+    <h1>Welcome back.</h1>
+  </section>
+
+  <section class="hero">
+    <h2>Your digital assistant.</h2>
+    <p>
+      Research the internet, discover opportunities,
+      organize your work, and manage your digital world
+      from one place.
+    </p>
+  </section>
+
+  <h2 class="section-title">Your AI capabilities</h2>
+
+  <section class="grid">
+    <div class="card">
+      <div class="icon">🔎</div>
+      <h3>Deep Research</h3>
+      <p>Investigate topics and gather intelligence.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💼</div>
+      <h3>Gig Finder</h3>
+      <p>Discover jobs and income opportunities.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Browser Agent</h3>
+      <p>Work with websites and Safari.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Memory</h3>
+      <p>Keep your preferences and tasks organized.</p>
+    </div>
+  </section>
+
+  <section class="assistant">
+    <h2>Talk to your AI</h2>
+
+    <textarea
+      id="command"
+      placeholder="What would you like your assistant to do?"
+    ></textarea>
+
+    <button onclick="sendCommand()">
+      Send Command →
+    </button>
+
+    <div id="response" role="status"></div>
+  </section>
+
+  <footer>
+    DIGITAL MACHINE · YOUR PERSONAL AI PROJECT
+    <br><br>
+    Version 0.1.0 · Initial prototype
+  </footer>
+
+  <nav>
+    <a href="#">🏠<br>Home</a>
+    <a href="#command">💬<br>Assistant</a>
+    <a href="#capabilities">🔎<br>Research</a>
+    <a href="#command">💼<br>Gigs</a>
+  </nav>
+
+  <script>
+    function sendCommand() {
+      const command = document
+        .getElementById("command")
+        .value.trim();
+
+      const response = document.getElementById("response");
+
+      if (!command) {
+        response.style.display = "block";
+        response.textContent = "Please enter a command first.";
+        return;
+      }
+
+      response.style.display = "block";
+      response.textContent =
+        "Command received: " + command +
+        ". Your AI engine has not been connected yet. " +
+        "This is your first interface prototype.";
+
+    }
+  </script>
+
+</body>
+</html>
