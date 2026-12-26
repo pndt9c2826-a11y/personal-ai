@@ -288,27 +288,6 @@
     <a href="#command">💼<br>Gigs</a>
   </nav>
 
-  <script>
-    function sendCommand() {
-      const command = document
-        .getElementById("command")
-        .value.trim();
-
-      const response = document.getElementById("response");
-
-      if (!command) {
-        response.style.display = "block";
-        response.textContent = "Please enter a command first.";
-        return;
-      }
-
-      response.style.display = "block";
-      response.textContent =
-        "Command received: " + command +
-        ". Your AI engine has not been connected yet. " +
-        "This is your first interface prototype.";
-
-    
   <script src="./app.js"></script>
 
   <script>
