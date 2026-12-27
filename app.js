@@ -32,19 +32,30 @@ const DigitalMachine = {
       "Digital Machine is ready. Your AI engine will be connected next.";
   },
 
-  sendCommand() {
-    const input = document.getElementById("command");
-    const response = document.getElementById("response");
+  async sendCommand() {
+  const input = document.getElementById("command");
+  const response = document.getElementById("response");
 
-    if (!input || !response) return;
+  if (!input || !response) return;
 
-    const command = input.value.trim();
+  const command = input.value.trim();
 
-    if (!command) {
-      response.style.display = "block";
-      response.textContent = "Please enter a command.";
-      return;
-    }
+  if (!command) {
+    response.style.display = "block";
+    response.textContent = "Please enter a command.";
+    return;
+  }
+
+  response.style.display = "block";
+  response.textContent = "Analyzing your request...";
+
+  const result = await DigitalAI.processCommand(command);
+
+  response.textContent =
+    result.success
+      ? result.message
+      : result.message;
+}
 
     response.style.display = "block";
 
