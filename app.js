@@ -1,14 +1,13 @@
 
 /*
-  DIGITAL MACHINE
-  Main application controller
-  Version 0.2.0
+ DIGITAL MACHINE
+ Main Application Controller
+ Version 0.5.0
 */
 
 const DigitalMachine = {
 
-  version: "0.2.0",
-
+  version: "0.5.0",
   initialized: false,
 
   init() {
@@ -16,54 +15,126 @@ const DigitalMachine = {
 
     this.initialized = true;
 
-    console.log("Digital Machine initialized.");
+    console.log("Digital Machine is online.");
 
-    this.showWelcome();
-  },
-
-  showWelcome() {
     const response = document.getElementById("response");
 
-    if (!response) return;
+    if (response) {
+      response.style.display = "block";
+      response.textContent =
+        "Welcome to Digital Machine. Your command system is ready.";
+    }
 
-    response.style.display = "block";
-
-    response.textContent =
-      "Digital Machine is ready. Your AI engine will be connected next.";
+    this.showHistory();
   },
 
   async sendCommand() {
-  const input = document.getElementById("command");
-  const response = document.getElementById("response");
 
-  if (!input || !response) return;
+    const input = document.getElementById("command");
+    const response = document.getElementById("response");
 
-  const command = input.value.trim();
+    if (!input || !response) return;
 
-  if (!command) {
-    response.style.display = "block";
-    response.textContent = "Please enter a command.";
-    return;
-  }
+    const command = input.value.trim();
 
-  response.style.display = "block";
-  response.textContent = "Analyzing your request...";
-
-  const result = await DigitalAI.processCommand(command);
-
-  response.textContent =
-    result.success
-      ? result.message
-      : result.message;
-}
+    if (!command) {
+      response.style.display = "block";
+      response.textContent = "Please enter a command.";
+      return;
+    }
 
     response.style.display = "block";
+    response.textContent = "Processing your request...";
 
-    response.textContent =
-      "Your command has been received: " + command +
-      ". AI connection is coming soon.";
+    try {
 
-    console.log("Command received:", command);
+      if (typeof DigitalAI === "undefined") {
+        throw new Error("AI command engine is not loaded.");
+      }
+
+      const result = await DigitalAI.processCommand(command);
+
+      if (!result.success) {
+        response.textContent = result.message;
+        return;
+      }
+
+      response.textContent =
+        "DIGITAL MACHINE\n\n" +
+        "Request: " + command + "\n\n" +
+        "Category: " + result.category + "\n\n" +
+        result.message;
+
+      if (typeof AIMemory !== "undefined") {
+
+        AIMemory.save("last_command", command);
+
+        AIMemory.save("last_category", result.category);
+
+      }
+
+      this.saveHistory(command, result);
+
+      input.value = "";
+
+      console.log("Command processed:", result);
+
+    } catch (error) {
+
+      console.error("Command error:", error);
+
+      response.textContent =
+        "Something went wrong while processing your command. " +
+        "Please try again.";
+
+    }
+
+  },
+
+  saveHistory(command, result) {
+
+    try {
+
+      const history = JSON.parse(
+        localStorage.getItem("digital_machine_history") || "[]"
+      );
+
+      history.push({
+        command: command,
+        category: result.category,
+        response: result.message,
+        timestamp: new Date().toISOString()
+      });
+
+      localStorage.setItem(
+        "digital_machine_history",
+        JSON.stringify(history.slice(-30))
+      );
+
+    } catch (error) {
+
+      console.error("History save error:", error);
+
+    }
+
+  },
+
+  showHistory() {
+
+    try {
+
+      const history = JSON.parse(
+        localStorage.getItem("digital_machine_history") || "[]"
+      );
+
+      console.log("Previous commands:", history);
+
+    } catch (error) {
+
+      console.error("History read error:", error);
+
+    }
+
   }
 
 };
@@ -75,3 +146,5 @@ function sendCommand() {
 document.addEventListener("DOMContentLoaded", () => {
   DigitalMachine.init();
 });
+
+console.log("Digital Machine application loaded.");
